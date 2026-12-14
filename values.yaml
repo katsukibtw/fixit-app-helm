@@ -1,0 +1,17 @@
+replicaCount: 1
+
+image:
+  repository: docker.io/katsukibtw/fixit_app
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+container:
+  name: fixit-app-container
+  port: 8080
+
+service:
+  type: NodePort
+  port: 8080
+  targetPort: 8080
+  nodePort: 30080
+  protocol: TCP
